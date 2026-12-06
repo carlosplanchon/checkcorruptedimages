@@ -3,6 +3,7 @@
 import sys
 from collections.abc import Callable, Iterator
 from pathlib import Path
+from typing import Self
 
 from checkcorruptedimages._pool import StickyWorkerPool
 from checkcorruptedimages._result import ImageCheckResult
@@ -247,8 +248,7 @@ class CheckSession:
         self._closed = False
         self._pool.start()
 
-    # typing.Self needs Python 3.11; the floor is 3.10.
-    def __enter__(self) -> "CheckSession":  # noqa: PYI034
+    def __enter__(self) -> Self:
         return self
 
     def __exit__(self, *exc_info: object) -> None:
