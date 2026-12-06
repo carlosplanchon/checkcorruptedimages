@@ -16,7 +16,7 @@ import threading
 from collections.abc import Callable, Sequence
 from pathlib import Path
 from queue import Queue
-from typing import Any
+from typing import Any, Self
 
 from checkcorruptedimages._result import (
     REASON_CRASHED,
@@ -301,8 +301,7 @@ class StickyWorkerPool:
         for worker in workers:
             worker.shutdown()
 
-    # typing.Self needs Python 3.11; the floor is 3.10.
-    def __enter__(self) -> "StickyWorkerPool":  # noqa: PYI034
+    def __enter__(self) -> Self:
         self.start()
         return self
 

@@ -8,9 +8,11 @@ authors = [
 ]
 license = "MIT"
 license-files = ["LICENSE"]
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = [
-    "pillow>=11",
+    # Every Pillow release before 13 has known security advisories, and this package decodes
+    # untrusted files. Pillow 13 is also why the Python floor is 3.11.
+    "pillow>=13",
     "typer>=0.27.1",
 ]
 keywords = ["check", "corrupted", "images", "pillow"]
@@ -19,7 +21,6 @@ classifiers = [
     "Topic :: Multimedia :: Graphics",
     "Operating System :: OS Independent",
     "Typing :: Typed",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
@@ -35,7 +36,8 @@ checkcorruptedimages = "checkcorruptedimages._cli:app"
 
 [project.optional-dependencies]
 heif = [
-    "pillow-heif>=1.5.0",
+    # The first release that requires Pillow 13.
+    "pillow-heif>=1.9.0",
 ]
 
 [build-system]
@@ -54,7 +56,7 @@ ignore = ["EXE001"]
 
 [tool.mypy]
 files = ["checkcorruptedimages"]
-python_version = "3.10"
+python_version = "3.11"
 strict = true
 
 [[tool.mypy.overrides]]
@@ -64,7 +66,7 @@ ignore_missing_imports = true
 [dependency-groups]
 dev = [
     "mypy>=2.3.1",
-    "pillow-heif>=1.5.0",
+    "pillow-heif>=1.9.0",
     "pytest>=9.1.1",
     "pytest-cov>=7.1.0",
     "ruff>=0.16.5",
