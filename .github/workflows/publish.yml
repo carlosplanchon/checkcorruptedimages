@@ -53,6 +53,8 @@ jobs:
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           enable-cache: false
+          # No checkout in this job, so the workdir is empty on purpose.
+          ignore-empty-workdir: true
 
       - name: Download distributions artifact
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
