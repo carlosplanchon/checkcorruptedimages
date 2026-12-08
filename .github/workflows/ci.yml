@@ -71,11 +71,16 @@ jobs:
           - "3.12"
           - "3.13"
           - "3.14"
+          - "3.15"
         include:
           - os: windows-latest
             python-version: "3.14"
+          - os: windows-latest
+            python-version: "3.15"
           - os: macos-latest
             python-version: "3.14"
+          - os: macos-latest
+            python-version: "3.15"
 
     steps:
       - name: Checkout
