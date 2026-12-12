@@ -6,7 +6,7 @@
 [![PyPI version](https://img.shields.io/pypi/v/checkcorruptedimages.svg)](https://pypi.org/project/checkcorruptedimages/)
 [![Python versions](https://img.shields.io/pypi/pyversions/checkcorruptedimages.svg)](https://pypi.org/project/checkcorruptedimages/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/carlosplanchon/checkcorruptedimages)
+[![DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-0394de.svg?labelColor=1e1b1b)](https://deepwiki.com/carlosplanchon/checkcorruptedimages)
 
 *Python module to check for corrupted images by fully decoding them with Pillow in crash-isolated worker processes.*
 
