@@ -93,8 +93,8 @@ import time
 print(json.dumps({"status": "ready"}), flush=True)
 line = sys.stdin.readline()
 json.loads(line)
-print(json.dumps({"status": "ok", "reason": None}), flush=True)
 os.close(0)
+print(json.dumps({"status": "ok", "reason": None}), flush=True)
 time.sleep(3600)
 """
 
