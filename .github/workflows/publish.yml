@@ -25,6 +25,18 @@ jobs:
         with:
           enable-cache: false
 
+      # A PyPI upload can never be replaced, so refuse to publish if the pushed
+      # tag and the packaged version disagree.
+      - name: Verify tag matches package version
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          PKG="$(uv version --short)"
+          echo "tag=$TAG package=$PKG"
+          if [ "$TAG" != "$PKG" ]; then
+            echo "::error::Tag v$TAG does not match pyproject version $PKG. Bump the version or fix the tag."
+            exit 1
+          fi
+
       - name: Build
         run: uv build
 
