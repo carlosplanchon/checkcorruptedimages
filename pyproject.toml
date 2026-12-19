@@ -1,6 +1,6 @@
 [project]
 name = "checkcorruptedimages"
-version = "1.1.0"
+version = "1.1.1"
 description = "Python module to check for corrupted images by fully decoding them with Pillow in crash-isolated worker processes."
 readme = "README.md"
 authors = [
